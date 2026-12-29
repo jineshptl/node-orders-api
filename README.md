@@ -11,3 +11,15 @@ npm ci
 npm start
 curl http://127.0.0.1:3000/health
 ```
+
+## How it works
+
+    request -> index.js -> fake orders
+    pull request -> scan -> merge
+
+## Files
+
+- `index.js`: the API, has `/health` and `/orders`
+- `package.json`: packages it needs
+- `package-lock.json`: exact versions, the scan reads this
+- `.github/workflows/security.yml`: runs the security scan
